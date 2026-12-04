@@ -1,69 +1,122 @@
-import Image from "next/image";
+import Link from "next/link";
+import ProductCard from "@/components/ProductCard";
+import { initialComments, products } from "@/lib/products";
 
-export default function Home() {
+const highlights = [
+  {
+    icon: "🚀",
+    title: "Fast Delivery",
+    description:
+      "Same-day dispatch on in-stock laptops, phones, and accessories with tracked express shipping.",
+  },
+  {
+    icon: "🛡️",
+    title: "Official Warranty",
+    description:
+      "Every device includes full manufacturer coverage and dedicated TechStore diagnostic support.",
+  },
+  {
+    icon: "⭐",
+    title: "Community Reviews & Scores",
+    description:
+      "Read verified buyer comments on every product and score the most helpful reviews from 1 to 5 points.",
+  },
+];
+
+export default function HomePage() {
+  const featuredProducts = products.slice(0, 4);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <div className="space-y-16">
+      <section className="rounded-3xl border border-slate-800 bg-gradient-to-b from-slate-800/70 to-slate-900/90 px-6 py-16 text-center sm:px-12">
+        <span className="inline-block rounded-full bg-blue-500/20 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-blue-300 ring-1 ring-blue-500/30">
+          Next.js Full-Stack Store
+        </span>
+
+        <h1 className="mx-auto mt-6 max-w-3xl text-4xl font-bold tracking-tight text-white sm:text-5xl">
+          Discover the Future of Technology
+        </h1>
+
+        <p className="mx-auto mt-5 max-w-2xl text-base text-slate-300 sm:text-lg">
+          Explore curated laptops, smartphones, audio gear, and desktop
+          accessories—complete with real customer comments and community review
+          scoring.
+        </p>
+
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+          <Link
+            href="/products"
+            className="rounded-xl bg-blue-600 px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-blue-500"
           >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            Explore Products
+          </Link>
+          <Link
+            href="/contact"
+            className="rounded-xl border border-slate-700 bg-slate-800 px-7 py-3.5 text-sm font-semibold text-slate-200 transition-colors hover:border-slate-500 hover:text-white"
           >
-            Documentation
-          </a>
+            Contact Us
+          </Link>
         </div>
-      </main>
+      </section>
+
+      <section aria-label="Store highlights" className="grid grid-cols-1 gap-6 md:grid-cols-3">
+        {highlights.map((item) => (
+          <div
+            key={item.title}
+            className="rounded-2xl border border-slate-800 bg-slate-800/50 p-6"
+          >
+            <div className="text-3xl" aria-hidden="true">
+              {item.icon}
+            </div>
+            <h2 className="mt-4 text-lg font-semibold text-white">
+              {item.title}
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-slate-400">
+              {item.description}
+            </p>
+          </div>
+        ))}
+      </section>
+
+      <section aria-labelledby="featured-heading">
+        <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h2 id="featured-heading" className="text-3xl font-bold text-white">
+              Featured Products
+            </h2>
+            <p className="mt-1 text-sm text-slate-400">
+              Top-picked hardware ready to explore and review.
+            </p>
+          </div>
+
+          <Link
+            href="/products"
+            className="text-sm font-semibold text-blue-400 transition-colors hover:text-blue-300"
+          >
+            View All Products →
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {featuredProducts.map((product) => {
+            const comments = initialComments[product.id] ?? [];
+            const avg =
+              comments.length > 0
+                ? comments.reduce((sum, c) => sum + c.rating, 0) /
+                  comments.length
+                : 0;
+
+            return (
+              <ProductCard
+                key={product.id}
+                product={product}
+                averageRating={avg}
+                commentCount={comments.length}
+              />
+            );
+          })}
+        </div>
+      </section>
     </div>
   );
 }
